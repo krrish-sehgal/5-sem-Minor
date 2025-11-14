@@ -15,17 +15,18 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _checkLoginStatus() async {
     final prefs = await SharedPreferences.getInstance();
-    final isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
 
-    // Delay for 3 seconds, then navigate to the appropriate screen
+    // Clear any existing login state to ensure fresh start
+    await prefs.setBool('isLoggedIn', false);
+    await prefs.remove('user_token');
+    await prefs.remove('username');
+    await prefs.remove('user_email');
+    await prefs.remove('user_fullname');
+
+    // Delay for 3 seconds, then always navigate to welcome screen
     await Future.delayed(const Duration(seconds: 3));
-    if (isLoggedIn) {
-      Navigator.of(context)
-          .pushReplacementNamed('/currentPage'); // Home screen route
-    } else {
-      Navigator.of(context)
-          .pushReplacementNamed('/welcome'); // Welcome/Login screen route
-    }
+    Navigator.of(context)
+        .pushReplacementNamed('/welcome'); // Always go to Welcome screen
   }
 
   @override
